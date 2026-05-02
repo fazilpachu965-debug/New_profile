@@ -1,6 +1,6 @@
 <?php
 // Portfolio data from Fazil V.A's resume
-$name = "Fazil V. A";
+$name = "Fazil V A";
 $title = "Accounts & Finance Professional";
 
 $contact = [
