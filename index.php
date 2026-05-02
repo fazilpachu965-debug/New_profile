@@ -497,7 +497,7 @@ $keyValues = [
         <div class="card">
             <h3><?php echo htmlspecialchars($edu['institution']); ?></h3>
             <p class="date"><?php echo htmlspecialchars($edu['year']); ?></p>
-            <p style="font-size:14px;"><?php echo htmlspecialchars($edu['degree']); ?></p>
+            <p style="font-size:14px;"><?php echo htmlspecialchars($edu['degree']); ?>
         </div>
         <?php endforeach; ?>
     </section>
