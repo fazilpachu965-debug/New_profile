@@ -14,16 +14,39 @@ $profile = "Accounts professional with 6 months experience in Auditing & 8 month
 
 $experience = [
     [
+        "company"  => "Topmost Enterprises Pvt Ltd",
+        "location" => "",
+        "title"    => "Accountant",
+        "period"   => "Oct 2019 – Present",
+        "duties"   => [
+            "Maintain complete books of accounts including journal entries, ledgers, and day-to-day financial transactions.",
+            "Prepare monthly financial statements, bank reconciliation statements, and management reports.",
+            "Manage accounts payable and receivable, ensuring timely invoicing, collections, and vendor payments.",
+            "Coordinate with external auditors and support statutory compliance (GST/TDS documentation)."
+        ]
+    ],
+    [
         "company"  => "Eloor Co-Operative Bank",
         "location" => "Eloor",
         "title"    => "Accounts Trainee",
-        "period"   => "Present (8 months)",
+        "period"   => "1 year 2 months",
         "duties"   => [
-            "Recording interest owed to saving accounts customers and interest owed to the bank from loans and other investments.",
-            "Recording and organising loan information.",
-            "Preparing the monthly balance sheets of checking account customers.",
-            "Recording, filing and looking after stocks, bonds and other investment documents.",
-            "Taking care of records for each customer's account."
+            "Recorded interest owed to savings account customers and interest owed to the bank on loans and other investments.",
+            "Maintained and organized loan information and supporting documentation.",
+            "Prepared monthly balance sheets for checking account customers.",
+            "Recorded and safeguarded stocks, bonds, and other investment documents.",
+            "Maintained accurate, up-to-date records for individual customer accounts."
+        ]
+    ],
+    [
+        "company"  => "Madrassa Noorul Irfan Arabic College",
+        "location" => "Kunnathery",
+        "title"    => "Accountant",
+        "period"   => "1 year 2 months",
+        "duties"   => [
+            "Managed day-to-day bookkeeping and maintained accurate financial ledgers for the institution.",
+            "Prepared periodic financial summaries and assisted in budget tracking.",
+            "Handled fee collection records and reconciled institutional accounts."
         ]
     ],
     [
@@ -32,13 +55,11 @@ $experience = [
         "title"    => "Audit Trainee",
         "period"   => "6 Months",
         "duties"   => [
-            "Maintaining and developing client relations, giving maximum importance to clients.",
-            "Leading audit teams to test financial systems for quality assurance.",
-            "Learning proper functioning of audit programs approved by the organisation.",
-            "Carrying out fieldwork and documenting field information as per quality standards.",
-            "Drafting reports and letters for organisation managers.",
-            "Examining balance sheets, profit & loss accounts in detail.",
-            "Identifying problems and risks for assessing company reporting systems."
+            "Assisted audit teams in testing financial systems to ensure high-quality reporting standards.",
+            "Carried out fieldwork and documented findings in accordance with quality standards.",
+            "Examined balance sheets, profit and loss accounts, and supporting schedules in detail.",
+            "Identified risks and control gaps within client reporting systems and drafted findings for management.",
+            "Built and maintained strong client relationships throughout the audit engagement."
         ]
     ]
 ];
@@ -88,10 +109,10 @@ $personal = [
 
 // Key values to cycle through in the hero animation
 $keyValues = [
-    "Accounts Professional",
-    "Audit Trainee — 6 Months",
-    "Banking Trainee — 8 Months",
-    "B.Com (Co-Operations)",
+    "Accountant — 9+ Years",
+    "Topmost Enterprises — Since 2019",
+    "Bookkeeping & Reconciliation",
+    "Accounts Payable/Receivable",
     "Tally ERP Certified",
     "Eloor, Kerala"
 ];
@@ -479,7 +500,7 @@ $keyValues = [
         <h2>Professional Experience</h2>
         <?php foreach ($experience as $job): ?>
         <div class="card">
-            <h3><?php echo htmlspecialchars($job['company']); ?>, <?php echo htmlspecialchars($job['location']); ?> &mdash; <?php echo htmlspecialchars($job['title']); ?></h3>
+            <h3><?php echo htmlspecialchars($job['company']); ?><?php if ($job['location'] !== ''): ?>, <?php echo htmlspecialchars($job['location']); ?><?php endif; ?> &mdash; <?php echo htmlspecialchars($job['title']); ?></h3>
             <p class="date"><?php echo htmlspecialchars($job['period']); ?></p>
             <ul class="duty-list">
                 <?php foreach ($job['duties'] as $d): ?>
