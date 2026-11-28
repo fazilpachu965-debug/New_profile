@@ -14,6 +14,6 @@ jobs:
 
       - name: Log in and Trigger OpenShift Build
         run: |
-          oc login --token="${{ secrets.OPENSHIFT_TOKEN }}" --server="https://openshiftapps.com"
+          oc login --token="${{ secrets.OPENSHIFT_TOKEN }}" --server="${{ secrets.OPENSHIFT_SERVER }}"
           oc project gzcifwqzg-dev
           oc start-build portfolio --follow
