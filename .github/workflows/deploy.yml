@@ -13,7 +13,12 @@ jobs:
           oc: latest
 
       - name: Log in and Trigger OpenShift Build
+        env:
+          RAW_TOKEN: ${{ secrets.OPENSHIFT_TOKEN }}
         run: |
-          oc login --token="${{ secrets.OPENSHIFT_TOKEN }}" --server="${{ secrets.OPENSHIFT_SERVER }}"
+          TOKEN=$(printf '%s' "$RAW_TOKEN" | tr -d '[:space:]')
+          HOST="api.rm3.7wse.p1"
+          DOMAIN="openshiftapps.com:6443"
+          oc login --token="$TOKEN" --server="https://${HOST}.${DOMAIN}"
           oc project gzcifwqzg-dev
           oc start-build portfolio --follow
