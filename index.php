@@ -483,8 +483,25 @@ $keyValues = [
         }
 
         @media (max-width: 600px) {
-            .personal-table td:first-child { width: 45%; }
+            .hero-label { font-size: 12px; letter-spacing: 3px; }
             #hero-name { letter-spacing: -0.5px; }
+            .resume-link { font-size: 15px; }
+            .container { padding: 44px 18px 72px; }
+            section { margin-bottom: 44px; }
+            h2 { font-size: 13px; letter-spacing: 2.5px; margin-bottom: 18px; }
+            h3 { font-size: 24px; letter-spacing: 1.5px; }
+            .date { font-size: 13px; letter-spacing: 0.8px; }
+            .card { padding: 20px 18px; }
+            ul.duty-list li { font-size: 16px; line-height: 1.65; }
+            .contact-item { font-size: 14px; padding: 8px 14px; }
+            .personal-table td { font-size: 15px; padding: 10px 8px; }
+            .personal-table td:first-child {
+                width: 45%;
+                font-size: 12px;
+                letter-spacing: 1px;
+            }
+            .tag, .skill-pill { font-size: 14px; }
+            .profile-text { font-size: 16px; line-height: 1.8; }
         }
     </style>
 </head>
