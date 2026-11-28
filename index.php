@@ -254,6 +254,20 @@ $keyValues = [
             animation: fadeUp 0.5s ease 1.4s forwards;
         }
 
+        .resume-link {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 10px 20px;
+            border: 1px solid var(--blue-light);
+            border-radius: 30px;
+            color: #ffffff;
+            font-size: 13px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .resume-link:hover,
+        .resume-link:focus-visible { background: var(--blue-dim); }
+
         .typing-cursor {
             display: inline-block;
             width: 2px;
@@ -474,6 +488,7 @@ $keyValues = [
     </h1>
     <div class="hero-divider"></div>
     <p id="hero-keyvalue">&nbsp;</p>
+    <a class="resume-link" href="Fazil_VA_Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
     <span class="scroll-hint" id="scroll-hint">scroll</span>
 </header>
 

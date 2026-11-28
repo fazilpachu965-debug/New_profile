@@ -1,10 +1,13 @@
-name: Deploy Portfolio to OpenShift
+name: Deploy Portfolio to OpenShift & GitHub Pages
 on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
+  deploy-openshift:
     runs-on: ubuntu-latest
     steps:
       - name: Install OpenShift CLI (oc)
@@ -22,3 +25,34 @@ jobs:
           oc login --token="$TOKEN" --server="https://${HOST}.${DOMAIN}"
           oc project gzcifwqzg-dev
           oc start-build portfolio --follow
+
+  deploy-github-pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Render PHP to static HTML
+        run: |
+          mkdir -p _site
+          php index.php > _site/index.html
+          cp Fazil_VA_Resume.pdf _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
