@@ -8,10 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Install OpenShift CLI (oc)
-        run: |
-          curl -fSL "https://openshift.com" -o oc.tar.gz
-          sudo tar -xzf oc.tar.gz -C /usr/local/bin oc
-          rm oc.tar.gz
+        uses: redhat-actions/openshift-tools-installer@v3
+        with:
+          oc: latest
 
       - name: Log in and Trigger OpenShift Build
         run: |
