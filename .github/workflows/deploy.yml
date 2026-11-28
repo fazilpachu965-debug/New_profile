@@ -1,0 +1,18 @@
+name: Deploy Portfolio to OpenShift
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log in to OpenShift
+        uses: redhat-actions/oc-login@v1
+        with:
+          openshift_server_url: https://openshiftapps.com
+          openshift_token: ${{ secrets.OPENSHIFT_TOKEN }}
+          namespace: gzcifwqzg-dev
+
+      - name: Trigger Build and Wait
+        run: oc start-build portfolio --follow
