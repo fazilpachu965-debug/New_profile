@@ -13,7 +13,12 @@ jobs:
           oc: latest
 
       - name: Log in and Trigger OpenShift Build
+        env:
+          RAW_TOKEN: ${{ secrets.OPENSHIFT_TOKEN }}
+          RAW_SERVER: ${{ secrets.OPENSHIFT_SERVER }}
         run: |
-          oc login --token="${{ secrets.OPENSHIFT_TOKEN }}" --server="${{ secrets.OPENSHIFT_SERVER }}"
+          TOKEN=$(printf '%s' "$RAW_TOKEN" | tr -d '[:space:]')
+          SERVER=$(printf '%s' "$RAW_SERVER" | tr -d '[:space:]')
+          oc login --token="$TOKEN" --server="$SERVER"
           oc project gzcifwqzg-dev
           oc start-build portfolio --follow
