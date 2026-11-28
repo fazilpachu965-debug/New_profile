@@ -9,10 +9,12 @@ jobs:
     steps:
       - name: Install OpenShift CLI (oc)
         run: |
-          curl -sL https://openshift.com | sudo tar -xz -C /usr/local/bin oc
+          curl -fSL "https://openshift.com" -o oc.tar.gz
+          sudo tar -xzf oc.tar.gz -C /usr/local/bin oc
+          rm oc.tar.gz
 
       - name: Log in and Trigger OpenShift Build
         run: |
-          oc login --token=${{ secrets.OPENSHIFT_TOKEN }} --server=https://openshiftapps.com
+          oc login --token="${{ secrets.OPENSHIFT_TOKEN }}" --server="https://openshiftapps.com"
           oc project gzcifwqzg-dev
           oc start-build portfolio --follow
