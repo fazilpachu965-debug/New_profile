@@ -1,23 +1,34 @@
 <?php
 // Portfolio data from Fazil V.A's resume
 $name = "Fazil V A";
-$title = "Accounts & Finance Professional";
+$title = "Accounts, Finance & Cloud/DevOps Professional";
 
 $contact = [
     "address"  => "Vevukadu House, Eloor North",
     "city"     => "Udyogamandal P.O, PIN: 683501",
     "phone"    => "+91 8594097376",
-    "email"    => "fazil.pachu.965@gmail.com"
+    "email"    => "fazil.pachu.965@gmail.com",
+    "linkedin" => "https://www.linkedin.com/in/fazil-v-a-03a860422/"
 ];
 
-$profile = "Accounts professional with 6 months experience in Auditing & 8 months experience in Banking. Seeking to associate with a fast-growing organisation to build a career in Accounts and Finance.";
+$profile = "Accounts professional with 6 months of auditing experience and 8 months of banking experience. Currently studying Cloud & DevOps at IPSR Solutions Ltd. Seeking opportunities to apply financial expertise while building a career in Cloud and DevOps.";
 
 $experience = [
+    [
+        "company"  => "IPSR Solutions Ltd",
+        "location" => "",
+        "title"    => "Cloud & DevOps Student",
+        "period"   => "Present",
+        "duties"   => [
+            "Currently studying Cloud Computing and DevOps concepts.",
+            "Building practical knowledge of modern infrastructure, automation, and software delivery practices."
+        ]
+    ],
     [
         "company"  => "Topmost Enterprises Pvt Ltd",
         "location" => "",
         "title"    => "Accountant",
-        "period"   => "Oct 2019 – Present",
+        "period"   => "Oct 2019 – Oct 2026",
         "duties"   => [
             "Maintain complete books of accounts including journal entries, ledgers, and day-to-day financial transactions.",
             "Prepare monthly financial statements, bank reconciliation statements, and management reports.",
@@ -66,6 +77,11 @@ $experience = [
 
 $education = [
     [
+        "institution" => "IPSR Solutions Ltd",
+        "degree"      => "Cloud & DevOps Studies",
+        "year"        => "Present"
+    ],
+    [
         "institution" => "Queen Mothers College, Aluva — MG University",
         "degree"      => "Bachelor of Commerce (Co-Operations)",
         "year"        => "2016"
@@ -110,7 +126,8 @@ $personal = [
 // Key values to cycle through in the hero animation
 $keyValues = [
     "Accountant — 9+ Years",
-    "Topmost Enterprises — Since 2019",
+    "Topmost Enterprises — 2019 to 2026",
+    "Cloud & DevOps — IPSR Solutions",
     "Bookkeeping & Reconciliation",
     "Accounts Payable/Receivable",
     "Tally ERP Certified",
@@ -424,6 +441,8 @@ $keyValues = [
             transition: opacity 0.4s ease, transform 0.4s ease;
         }
         .contact-item.visible { opacity: 1; transform: translateY(0); }
+        .contact-item a { color: inherit; text-decoration: none; }
+        .contact-item a:hover { color: var(--blue-light); }
 
         /* Personal table */
         .personal-table { width: 100%; border-collapse: collapse; }
@@ -498,7 +517,13 @@ $keyValues = [
     <!-- Contact -->
     <div class="contact-strip">
         <?php foreach ($contact as $key => $val): ?>
+        <?php if ($key === 'linkedin'): ?>
+        <div class="contact-item">
+            <a href="<?php echo htmlspecialchars($val); ?>" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <?php else: ?>
         <div class="contact-item"><?php echo htmlspecialchars($val); ?></div>
+        <?php endif; ?>
         <?php endforeach; ?>
     </div>
 
